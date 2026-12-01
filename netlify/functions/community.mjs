@@ -9,11 +9,12 @@ export default async function(req){try{
  if((await req.clone().text()).length>12000)return response({error:'Too large'},413);
  const d=await req.json();const clean=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
  const text=clean(d.text,1000),place=clean(d.place,60),target=clean(d.target,80);
- if(d.type==='request'||d.type==='reply'){
+ if(d.type==='request'||d.type==='reply'||d.type==='uplifting'){
  if(!text||/https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\d[\s().+-]*){8,}/i.test(text+' '+place))return response({error:'Please remove links and personal contact details.'},400);
  }
  let row={id:randomUUID(),created:Date.now(),type:d.type};
  if(d.type==='request'){const selected=Array.isArray(d.cats)?d.cats.filter(c=>cats.includes(c)):[];if(!selected.length)return response({error:'Select a category'},400);Object.assign(row,{text,place:place||'Somewhere in the world',cats:selected});}
+ else if(d.type==='uplifting'){Object.assign(row,{text,place:place||'Somewhere in the world',cats:['Prayer'],kind:'uplifting'});}
  else if(d.type==='reply'||d.type==='prayer'||d.type==='report'){if(!/^[a-zA-Z0-9-]{1,80}$/.test(target))return response({error:'Invalid target'},400);Object.assign(row,{target,...(d.type==='reply'?{text}:{})});}
  else return response({error:'Invalid action'},400);
  await store.setJSON(row.id,row);return response(row,201);

@@ -3,3 +3,5 @@
 .panel:has([data-pray]){border-left:3px solid #b6a5ce}.panel button[data-report]{font-size:.75rem;opacity:.75;margin-left:8px}.panel .note{display:block;margin-top:10px}
 
 .wall-actions{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin:24px 0}.wall-about{font-size:13px;color:var(--muted);padding:10px 0;flex:1;min-width:160px}.wall-about summary{cursor:pointer}.wall-about p{margin:8px 0 0;max-width:55ch}.panel [aria-pressed="true"]{background:#dce8d5}
+
+.uplifting{background:#eee9f5;border:1px solid #ded6ea;margin-top:24px}.uplifting h3{margin:10px 0;color:#234b3b}.uplifting textarea,.uplifting input{background:#fff}.wall-actions{flex-wrap:wrap}
