@@ -1,1 +1,9 @@
-{"name":"kumbaya","version":"2.0.0","type":"module","dependencies":{"@netlify/blobs":"^9.1.2"}}
+{
+  "name": "kumbaya",
+  "version": "5.0.0",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^9.1.2",
+    "jose": "^6.0.0"
+  }
+}
